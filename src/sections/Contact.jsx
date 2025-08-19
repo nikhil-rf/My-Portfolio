@@ -8,11 +8,11 @@ const Contact = () => {
   const text = `Got a question, how or project Idea?
     WE’D love to hear from you and discus further!`;
   const items = [
-    "just imagin, I code",
-    "just imagin, I code",
-    "just imagin, I code",
-    "just imagin, I code",
-    "just imagin, I code",
+    "Read. Think. Build.",
+    "Read. Think. Build.",
+    "Read. Think. Build.",
+    "Read. Think. Build.",
+    "Read. Think. Build.",
   ];
   useGSAP(() => {
     gsap.from(".social-link", {
