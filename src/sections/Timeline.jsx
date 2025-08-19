@@ -722,6 +722,7 @@ const Timeline = () => {
       </ul>
     </div>
   );
+
 };
 
 export default Timeline;
