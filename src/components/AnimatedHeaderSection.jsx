@@ -130,14 +130,15 @@ const AnimatedHeaderSection = ({
             {subTitle}
           </p>
           <div className="px-10">
-            <h1
-              className={`flex flex-col gap-12 uppercase banner-text-responsive sm:gap-16 md:block ${textColor}`}
-            >
-              {titleParts.map((part, index) => (
-                <span key={index}>{part} </span>
-              ))}
-            </h1>
-          </div>
+  <h1
+    className={`uppercase banner-text-responsive ${textColor}`}
+  >
+    {titleParts.map((part, index) => (
+      <span key={index} className="mr-2">{part}</span>
+    ))}
+  </h1>
+</div>
+
         </div>
       </div>
       <div className={`relative px-10 ${textColor}`}>

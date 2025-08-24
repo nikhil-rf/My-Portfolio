@@ -97,7 +97,6 @@
 
 //   }
 
-
 //   return (
 //     <section id="work" className="flex flex-col min-h-screen">
 //       <AnimatedHeaderSection
@@ -174,16 +173,6 @@
 // };
 
 // export default Works;
-
-
-
-
-
-
-
-
-
-
 
 // import { Icon } from "@iconify/react/dist/iconify.js";
 // import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
@@ -370,16 +359,6 @@
 
 // export default Works;
 
-
-
-
-
-
-
-
-
-
-
 import { Icon } from "@iconify/react/dist/iconify.js";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { projects } from "../constants";
@@ -450,12 +429,14 @@ const HoverProject = ({ heading, subheading, imgSrc, href }) => {
       onMouseMove={handleMouseMove}
       initial="initial"
       whileHover="whileHover"
-      className="group relative flex items-center justify-between border-b border-neutral-300 
+      className="group relative flex flex-col md:flex-row 
+                 items-start md:items-center justify-between 
+                 border-b border-neutral-300 
                  px-6 md:px-12 py-6 md:py-8 
                  transition-colors duration-500 
                  hover:bg-black"
     >
-      <div>
+      <div className="w-full md:w-auto">
         {/* Animated heading */}
         <motion.span
           variants={{
@@ -486,13 +467,24 @@ const HoverProject = ({ heading, subheading, imgSrc, href }) => {
         </motion.span>
 
         {/* subheading */}
-        <span className="relative z-10 mt-2 block text-sm text-neutral-500 
-                        transition-colors duration-500 group-hover:text-gray-300">
+        <span
+          className="relative z-10 mt-2 block text-sm text-neutral-500 
+                        transition-colors duration-500 group-hover:text-gray-300"
+        >
           {subheading}
         </span>
+
+        {/* Static image for mobile */}
+        <div className="flex justify-center md:hidden">
+          <img
+            src={imgSrc}
+            alt={heading}
+            className="mt-6 h-full w-full max-w-xs object-cover rounded-xl p-2 bg-white shadow-md"
+          />
+        </div>
       </div>
 
-      {/* floating image */}
+      {/* floating image (desktop only) */}
       <motion.img
         style={{
           top,
@@ -506,8 +498,8 @@ const HoverProject = ({ heading, subheading, imgSrc, href }) => {
         }}
         transition={{ type: "spring" }}
         src={imgSrc}
-        className="absolute z-0 h-24 w-32 rounded-lg object-cover md:h-48 md:w-64"
         alt={heading}
+        className="absolute z-0 hidden md:block h-48 w-64 rounded-lg object-cover"
       />
 
       {/* arrow */}
@@ -517,13 +509,15 @@ const HoverProject = ({ heading, subheading, imgSrc, href }) => {
           whileHover: { x: "0%", opacity: 1 },
         }}
         transition={{ type: "spring" }}
-        className="relative z-10 p-4"
+        className="relative z-10 mt-6 md:mt-0 p-2 md:p-4 self-center md:self-auto"
       >
-        <Icon icon="lucide:arrow-up-right" className="text-3xl text-white group-hover:text-white" />
+        <Icon
+          icon="lucide:arrow-up-right"
+          className="text-2xl md:text-3xl text-black md:text-white group-hover:text-white"
+        />
       </motion.div>
     </motion.a>
   );
 };
-
 
 export default Works;
